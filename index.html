@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Ishu 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Comfortaa:wght@300;400;700&family=Great+Vibes&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comfortaa', cursive;
+            overflow-x: hidden;
+            background: #000;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Enhanced animated gradient background with more vibrant colors */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg,
+                    #ff0a54 0%,
+                    #ff477e 15%,
+                    #ff5ca0 30%,
+                    #c471ed 45%,
+                    #f64f59 60%,
+                    #ff6b9d 75%,
+                    #ff8fab 90%,
+                    #ffc3a0 100%);
+            background-size: 400% 400%;
+            animation: gradientFlow 20s ease infinite;
+            z-index: 0;
+        }
+
+        @keyframes gradientFlow {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            25% {
+                background-position: 50% 100%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            75% {
+                background-position: 50% 0%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Glowing orbs overlay */
+        .orb-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: orbFloat 25s ease-in-out infinite;
+        }
+
+        .orb:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 107, 157, 0.8), transparent);
+            top: -200px;
+            left: -200px;
+            animation-delay: 0s;
+        }
+
+        .orb:nth-child(2) {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(108, 92, 231, 0.6), transparent);
+            bottom: -250px;
+            right: -250px;
+            animation-delay: 5s;
+        }
+
+        .orb:nth-child(3) {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(253, 121, 168, 0.7), transparent);
+            top: 50%;
+            left: 50%;
+            animation-delay: 10s;
+        }
+
+        @keyframes orbFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(100px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-50px, 100px) scale(0.9);
+            }
+        }
+
+        /* Enhanced particle system with hearts and sparkles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            animation: particleFloat 25s linear infinite;
+        }
+
+        .particle::before {
+            content: '✨';
+            font-size: 20px;
+            opacity: 0.8;
+        }
+
+        .particle.heart::before {
+            content: '💕';
+            font-size: 16px;
+        }
+
+        .particle.rose::before {
+            content: '🌹';
+            font-size: 18px;
+        }
+
+        .particle.sparkle::before {
+            content: '💫';
+            font-size: 18px;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(120vh) translateX(0) rotate(0deg) scale(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-20px) translateX(100px) rotate(720deg) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Container with glass morphism effect */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Loading Screen with 3D effect */
+        .loading-screen {
+            text-align: center;
+            animation: fadeIn 1.5s ease-in;
+            perspective: 1000px;
+        }
+
+        .loading-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5em;
+            color: white;
+            margin-bottom: 50px;
+            text-shadow:
+                0 0 30px rgba(255, 255, 255, 1),
+                0 0 60px rgba(255, 107, 157, 0.8),
+                0 5px 20px rgba(0, 0, 0, 0.3);
+            animation: titleFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes titleFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotateX(0deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotateX(5deg);
+            }
+        }
+
+        .heart-loader {
+            font-size: 100px;
+            animation: heartPulse 1.2s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(255, 107, 157, 0.8));
+            display: inline-block;
+        }
+
+        @keyframes heartPulse {
+
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+
+            25% {
+                transform: scale(1.3) rotate(-5deg);
+            }
+
+            50% {
+                transform: scale(1) rotate(5deg);
+            }
+
+            75% {
+                transform: scale(1.3) rotate(-5deg);
+            }
+        }
+
+        .loading-bar {
+            width: 350px;
+            height: 35px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin: 50px auto;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .loading-fill {
+            height: 100%;
+            background: linear-gradient(90deg,
+                    #ff0844 0%,
+                    #ffb199 50%,
+                    #ff0844 100%);
+            background-size: 200% 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 20px;
+            animation: shimmer 2s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        .loading-text {
+            color: white;
+            font-size: 1.4em;
+            margin-top: 25px;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.4);
+            font-weight: 300;
+        }
+
+        /* Enhanced Intro Screen */
+        .intro-screen {
+            display: none;
+            text-align: center;
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        .intro-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5em;
+            color: white;
+            text-shadow:
+                0 0 30px rgba(255, 255, 255, 0.8),
+                0 0 60px rgba(255, 107, 157, 1),
+                0 10px 40px rgba(0, 0, 0, 0.3);
+            margin-bottom: 40px;
+            animation: glowPulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                text-shadow:
+                    0 0 30px rgba(255, 255, 255, 0.8),
+                    0 0 60px rgba(255, 107, 157, 1),
+                    0 10px 40px rgba(0, 0, 0, 0.3);
+                transform: scale(1);
+            }
+
+            50% {
+                text-shadow:
+                    0 0 40px rgba(255, 255, 255, 1),
+                    0 0 80px rgba(255, 107, 157, 1),
+                    0 0 100px rgba(255, 107, 157, 0.5),
+                    0 10px 40px rgba(0, 0, 0, 0.3);
+                transform: scale(1.02);
+            }
+        }
+
+        /* 3D Envelope */
+        .magical-letter {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin: 50px auto;
+            cursor: pointer;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-style: preserve-3d;
+        }
+
+        .magical-letter:hover {
+            transform: scale(1.15) rotateY(15deg) rotateX(10deg);
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            animation: float 4s ease-in-out infinite;
+            filter: drop-shadow(0 20px 50px rgba(255, 107, 157, 0.6));
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotateZ(0deg);
+            }
+
+            50% {
+                transform: translateY(-30px) rotateZ(5deg);
+            }
+        }
+
+        .envelope {
+            font-size: 180px;
+        }
+
+        .hint-text {
+            color: white;
+            font-size: 1.4em;
+            margin-top: 30px;
+            animation: blink 2s ease-in-out infinite;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            font-weight: 300;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        /* Glass card for main content */
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 60px 50px;
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            animation: cardEntrance 1s ease-out;
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.2),
+                    transparent);
+            animation: cardShimmer 3s infinite;
+        }
+
+        @keyframes cardShimmer {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        /* Main content */
+        .main-content {
+            display: none;
+        }
+
+        .message-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3em;
+            line-height: 1.7;
+            color: white;
+            text-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        .message-text p {
+            margin-bottom: 20px;
+        }
+
+        .message-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            color: #ffe66d;
+            font-weight: 700;
+            text-shadow:
+                0 0 20px rgba(255, 230, 109, 0.6),
+                0 2px 15px rgba(0, 0, 0, 0.3);
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.15em;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background: white;
+            margin-left: 5px;
+            animation: cursorBlink 1s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes cursorBlink {
+
+            0%,
+            49% {
+                opacity: 1;
+            }
+
+            50%,
+            100% {
+                opacity: 0;
+            }
+        }
+
+        /* Love meter with 3D effect */
+        .love-meter {
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .love-meter h3 {
+            font-family: 'Comfortaa', cursive;
+            color: white;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.3);
+            font-weight: 700;
+        }
+
+        .meter-container {
+            width: 100%;
+            height: 45px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 25px;
+            overflow: hidden;
+            position: relative;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            box-shadow:
+                inset 0 4px 10px rgba(0, 0, 0, 0.4),
+                0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .meter-fill {
+            height: 100%;
+            background: linear-gradient(90deg,
+                    #ff0844,
+                    #ff477e,
+                    #ff0844);
+            background-size: 200% 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            font-weight: 700;
+            color: white;
+            font-size: 1.3em;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            animation: meterShine 2s linear infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .meter-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.3),
+                    transparent);
+            animation: meterGloss 2s linear infinite;
+        }
+
+        @keyframes meterShine {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            100% {
+                background-position: 200% 50%;
+            }
+        }
+
+        @keyframes meterGloss {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        /* Enhanced buttons */
+        .choice-buttons {
+            display: none;
+            gap: 30px;
+            margin-top: 50px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .yes-button,
+        .no-button {
+            font-family: 'Comfortaa', cursive;
+            padding: 20px 50px;
+            font-size: 1.8em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .yes-button {
+            background: linear-gradient(135deg, #ff0844, #ff477e);
+            color: white;
+            box-shadow:
+                0 10px 40px rgba(255, 8, 68, 0.5),
+                inset 0 -2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .yes-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.3),
+                    transparent);
+            transition: left 0.5s;
+        }
+
+        .yes-button:hover::before {
+            left: 100%;
+        }
+
+        .yes-button:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow:
+                0 15px 50px rgba(255, 8, 68, 0.7),
+                inset 0 -2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .yes-button:active {
+            transform: scale(1.05) translateY(-2px);
+        }
+
+        .no-button {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+        }
+
+        .no-button:hover {
+            transform: scale(0.95);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .no-button::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            right: -50px;
+            bottom: -50px;
+            border-radius: 50px;
+            pointer-events: auto;
+        }
+
+        /* Cute mascots */
+        .mascots {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 40px;
+            gap: 20px;
+        }
+
+        .mascot {
+            text-align: center;
+            animation: mascotBounce 2s ease-in-out infinite;
+        }
+
+        .mascot:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes mascotBounce {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-15px) scale(1.05);
+            }
+        }
+
+        .mascot-face {
+            font-size: 80px;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 5px 20px rgba(0, 0, 0, 0.3));
+            transition: all 0.3s ease;
+        }
+
+        .mascot-label {
+            font-family: 'Comfortaa', cursive;
+            color: white;
+            font-size: 1.2em;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Success screen */
+        .success-screen {
+            display: none;
+            text-align: center;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .success-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5.5em;
+            color: white;
+            text-shadow:
+                0 0 40px rgba(255, 255, 255, 1),
+                0 0 80px rgba(255, 107, 157, 1),
+                0 0 120px rgba(255, 107, 157, 0.5);
+            margin-bottom: 40px;
+            animation: successGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes successGlow {
+
+            0%,
+            100% {
+                transform: scale(1) rotate(-2deg);
+            }
+
+            50% {
+                transform: scale(1.05) rotate(2deg);
+            }
+        }
+
+        .success-message {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            color: white;
+            line-height: 1.8;
+            text-shadow: 0 3px 20px rgba(0, 0, 0, 0.4);
+            margin-bottom: 50px;
+            font-weight: 400;
+        }
+
+        .celebration-emoji {
+            font-size: 120px;
+            animation: celebrationSpin 3s ease-in-out infinite;
+            filter: drop-shadow(0 10px 40px rgba(255, 107, 157, 0.6));
+        }
+
+        @keyframes celebrationSpin {
+
+            0%,
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            25% {
+                transform: rotate(-15deg) scale(1.1);
+            }
+
+            75% {
+                transform: rotate(15deg) scale(1.1);
+            }
+        }
+
+        /* Fireworks */
+        .firework {
+            position: fixed;
+            font-size: 60px;
+            animation: fireworkExplode 1s ease-out;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        @keyframes fireworkExplode {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.5) rotate(180deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(0.5) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Confetti */
+        .confetti-piece {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: #ff6b9d;
+            top: -10px;
+            animation: confettiFall 4s linear;
+            z-index: 9999;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* No attempt counter */
+        .no-attempt {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            z-index: 10000;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Fade in animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+
+            .loading-title,
+            .intro-title {
+                font-size: 3em;
+            }
+
+            .success-title {
+                font-size: 3.5em;
+            }
+
+            .card {
+                padding: 35px 25px;
+            }
+
+            .message-text {
+                font-size: 1.15em;
+                line-height: 1.6;
+            }
+
+            .message-text p {
+                margin-bottom: 15px;
+            }
+
+            .yes-button,
+            .no-button {
+                font-size: 1.4em;
+                padding: 15px 35px;
+            }
+
+            .mascot-face {
+                font-size: 60px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated background -->
+    <div class="animated-bg"></div>
+
+    <!-- Glowing orbs -->
+    <div class="orb-container">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- Particles -->
+    <div class="particles" id="particlesContainer"></div>
+
+    <!-- No attempt counter -->
+    <div class="no-attempt" id="noAttempt">
+        😢 Nice try: <span id="noCount">0</span>
+    </div>
+
+    <!-- Container -->
+    <div class="container">
+        <!-- Loading Screen -->
+        <div class="loading-screen" id="loadingScreen">
+            <h1 class="loading-title">Creating Magic...</h1>
+            <div class="heart-loader">💝</div>
+            <div class="loading-bar">
+                <div class="loading-fill" id="loadingFill"></div>
+            </div>
+            <p class="loading-text" id="loadingText">Loading love... 0%</p>
+        </div>
+
+        <!-- Intro Screen -->
+        <div class="intro-screen" id="introScreen">
+            <h1 class="intro-title">For My Beautiful Ishu 💕</h1>
+            <div class="magical-letter" onclick="openLetter()">
+                <div class="envelope-wrapper">
+                    <div class="envelope">💝</div>
+                </div>
+            </div>
+            <p class="hint-text">✨ Click the letter to open ✨</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content" id="mainContent">
+            <div class="card">
+                <div class="message-text" id="messageText"></div>
+
+                <div class="love-meter">
+                    <h3>💖 Love Meter 💖</h3>
+                    <div class="meter-container">
+                        <div class="meter-fill" id="meterFill">
+                            <span id="lovePercent">0</span>%
+                        </div>
+                    </div>
+                </div>
+
+                <div class="choice-buttons" id="choiceButtons">
+                    <button class="yes-button" onclick="celebrate()">
+                        Yes! 💝
+                    </button>
+                    <button class="no-button" id="noButton" onmouseover="runAway()" onmouseenter="runAway()"
+                        ontouchstart="runAway()" onclick="runAway()">
+                        No 😢
+                    </button>
+                </div>
+
+                <div class="mascots">
+                    <div class="mascot">
+                        <div class="mascot-face" id="bearFace">🥰</div>
+                        <div class="mascot-label">You</div>
+                    </div>
+                    <div class="mascot">
+                        <div class="mascot-face" id="pandaFace">😊</div>
+                        <div class="mascot-label">Ishu</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Screen -->
+        <div class="success-screen" id="successScreen">
+            <h1 class="success-title">Yayyy! 🎉💕</h1>
+            <div class="card">
+                <p class="success-message">
+                    You've made me the happiest person alive! 💖<br><br>
+                    I promise to love you forever and always,<br>
+                    my beautiful Ishu! 🥰✨
+                </p>
+                <div class="celebration-emoji">💑</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let noAttempts = 0;
+        let loveLevel = 0;
+
+        // Create enhanced particles
+        function createParticles() {
+            const container = document.getElementById('particlesContainer');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                const rand = Math.random();
+
+                if (rand > 0.7) {
+                    particle.className = 'particle heart';
+                } else if (rand > 0.5) {
+                    particle.className = 'particle rose';
+                } else if (rand > 0.3) {
+                    particle.className = 'particle sparkle';
+                } else {
+                    particle.className = 'particle';
+                }
+
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 20) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Loading screen
+        function startLoading() {
+            let progress = 0;
+            const loadingFill = document.getElementById('loadingFill');
+            const loadingText = document.getElementById('loadingText');
+
+            const interval = setInterval(() => {
+                progress += Math.random() * 12;
+                if (progress > 100) progress = 100;
+
+                loadingFill.style.width = progress + '%';
+                loadingText.textContent = `Loading love... ${Math.floor(progress)}%`;
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        document.getElementById('loadingScreen').style.display = 'none';
+                        document.getElementById('introScreen').style.display = 'block';
+                    }, 500);
+                }
+            }, 180);
+        }
+
+        // Typing effect
+        function typeMessage() {
+            const messages = [
+                "Dear <span class='highlight'>Ishu</span>, ✨",
+                "Every moment with you feels like pure magic. Your smile lights up my entire world and makes everything better.",
+                "I love you <span class='highlight'>bht jyada</span> Ishu! Don't get angry mere pe baby, I'll be with you <span class='highlight'>hamesha</span>. 💕",
+                "You're my favorite person, my best friend, and my everything. You make every day an adventure.",
+                "So this Valentine's Day...",
+                "<span class='highlight' style='font-size: 1.4em;'>Will you be my Valentine? 💝</span>"
+            ];
+
+            const messageText = document.getElementById('messageText');
+            let messageIndex = 0;
+            let charIndex = 0;
+            let currentMessage = '';
+
+            function type() {
+                if (messageIndex < messages.length) {
+                    if (charIndex < messages[messageIndex].length) {
+                        currentMessage += messages[messageIndex][charIndex];
+
+                        // Build the display text with proper spacing
+                        let displayText = '';
+                        for (let i = 0; i < messageIndex; i++) {
+                            displayText += '<p>' + messages[i] + '</p>';
+                        }
+                        displayText += '<p>' + currentMessage + '<span class="typing-cursor"></span></p>';
+
+                        messageText.innerHTML = displayText;
+                        charIndex++;
+                        setTimeout(type, 25);
+                    } else {
+                        messageIndex++;
+                        charIndex = 0;
+                        currentMessage = '';
+                        setTimeout(type, 250);
+                    }
+                } else {
+                    // Final display with proper paragraph spacing
+                    let finalText = '';
+                    messages.forEach(msg => {
+                        finalText += '<p>' + msg + '</p>';
+                    });
+                    messageText.innerHTML = finalText;
+                    setTimeout(showButtons, 500);
+                }
+            }
+
+            type();
+        }
+
+        // Show buttons
+        function showButtons() {
+            document.getElementById('choiceButtons').style.display = 'flex';
+            increaseLoveLevel();
+
+            // Enable mouse tracking after a short delay
+            setTimeout(() => {
+                mouseTrackingEnabled = true;
+            }, 1000);
+        }
+
+        // Increase love level
+        function increaseLoveLevel() {
+            const meterFill = document.getElementById('meterFill');
+            const lovePercent = document.getElementById('lovePercent');
+
+            const interval = setInterval(() => {
+                loveLevel += 2;
+                if (loveLevel > 100) loveLevel = 100;
+
+                meterFill.style.width = loveLevel + '%';
+                lovePercent.textContent = loveLevel;
+
+                if (loveLevel >= 100) {
+                    clearInterval(interval);
+                }
+            }, 40);
+        }
+
+        // Open letter animation
+        function openLetter() {
+            const intro = document.getElementById('introScreen');
+            const main = document.getElementById('mainContent');
+
+            intro.style.animation = 'fadeOut 0.5s ease-out forwards';
+            setTimeout(() => {
+                intro.style.display = 'none';
+                main.style.display = 'block';
+                typeMessage();
+            }, 500);
+        }
+
+        // Make "No" button run away
+        let isNoButtonMoving = false;
+
+        function runAway() {
+            if (isNoButtonMoving) return;
+            isNoButtonMoving = true;
+
+            noAttempts++;
+            document.getElementById('noCount').textContent = noAttempts;
+            document.getElementById('noAttempt').style.display = 'block';
+
+            const btn = document.getElementById('noButton');
+            const maxX = window.innerWidth - btn.offsetWidth - 50;
+            const maxY = window.innerHeight - btn.offsetHeight - 50;
+
+            const randomX = Math.max(20, Math.random() * maxX);
+            const randomY = Math.max(20, Math.random() * maxY);
+
+            btn.style.position = 'fixed';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+            btn.style.transition = 'all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+            btn.style.transform = 'scale(0.85) rotate(' + (Math.random() * 40 - 20) + 'deg)';
+            btn.style.zIndex = '9999';
+
+            // Change mascot faces
+            const bearFace = document.getElementById('bearFace');
+            const pandaFace = document.getElementById('pandaFace');
+            const faces = ['😢', '🥺', '😭', '💔', '😿', '🥲', '😞'];
+
+            bearFace.textContent = faces[Math.floor(Math.random() * faces.length)];
+            pandaFace.textContent = faces[Math.floor(Math.random() * faces.length)];
+
+            setTimeout(() => {
+                btn.style.transform = 'scale(1)';
+                bearFace.textContent = '🥰';
+                pandaFace.textContent = '😊';
+                isNoButtonMoving = false;
+            }, 300);
+
+            // Make Yes button bigger
+            const yesBtn = document.querySelector('.yes-button');
+            const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize + 3) + 'px';
+
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            return false;
+        }
+
+        // Track mouse movement to make No button run away when cursor gets close
+        let mouseTrackingEnabled = false;
+
+        document.addEventListener('mousemove', (e) => {
+            if (!mouseTrackingEnabled || isNoButtonMoving) return;
+
+            const noBtn = document.getElementById('noButton');
+            if (!noBtn) return;
+
+            const rect = noBtn.getBoundingClientRect();
+            const btnCenterX = rect.left + rect.width / 2;
+            const btnCenterY = rect.top + rect.height / 2;
+
+            const distance = Math.sqrt(
+                Math.pow(e.clientX - btnCenterX, 2) +
+                Math.pow(e.clientY - btnCenterY, 2)
+            );
+
+            // If cursor is within 120px of the button, make it run away
+            if (distance < 120) {
+                runAway();
+            }
+        });
+
+        // Celebration
+        function celebrate() {
+            const main = document.getElementById('mainContent');
+            const success = document.getElementById('successScreen');
+
+            main.style.display = 'none';
+            success.style.display = 'block';
+
+            document.getElementById('noAttempt').style.display = 'none';
+
+            createFireworks();
+            createConfetti();
+            rotateCelebrationEmoji();
+        }
+
+        // Rotate celebration emoji
+        function rotateCelebrationEmoji() {
+            const emojis = ['💑', '💏', '👫', '💕', '💖', '💗', '💝'];
+            const celebEmoji = document.querySelector('.celebration-emoji');
+            let index = 0;
+
+            setInterval(() => {
+                index = (index + 1) % emojis.length;
+                celebEmoji.textContent = emojis[index];
+            }, 2000);
+        }
+
+        // Enhanced fireworks
+        function createFireworks() {
+            const emojis = ['💖', '💝', '💗', '💓', '💕', '💞', '🌹', '✨', '💫', '⭐', '🌟', '💐', '🎉', '🎊', '🥰', '😍'];
+
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.className = 'firework';
+                    firework.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    firework.style.left = Math.random() * window.innerWidth + 'px';
+                    firework.style.top = Math.random() * window.innerHeight + 'px';
+                    document.body.appendChild(firework);
+
+                    setTimeout(() => firework.remove(), 1000);
+                }, i * 150);
+            }
+        }
+
+        // Enhanced confetti
+        function createConfetti() {
+            const colors = ['#ff0844', '#ff477e', '#ff6b9d', '#c471ed', '#a29bfe', '#fd79a8', '#fdcb6e', '#00b894', '#55efc4', '#ffeaa7'];
+
+            for (let i = 0; i < 200; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti-piece';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    confetti.style.animationDuration = (Math.random() * 2 + 3) + 's';
+
+                    if (Math.random() > 0.5) {
+                        confetti.style.borderRadius = '50%';
+                    }
+
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 6000);
+                }, i * 15);
+            }
+        }
+
+        // Add CSS for fade out
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                to {
+                    opacity: 0;
+                    transform: scale(0.85) translateY(-30px);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize
+        createParticles();
+        startLoading();
+    </script>
+</body>
+
+</html>
